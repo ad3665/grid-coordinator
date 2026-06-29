@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config / secrets
+.env
+
+# Test/cache
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Runtime artifacts the agent writes (kept ephemeral)
+*.log
+logs/
+audit_log.jsonl
+
+# Benchmark output directories — keep ONE sample as evidence, ignore the rest
+# (Edit this list if you want to ship more sample runs in the repo)
+calibrated_compare_2026*/
+!calibrated_compare_20260628_220515/
+action_timeline_2026*/
+benchmark_overnight_2026*/
+
+# Ollama model cache (if locally vendored)
+models/

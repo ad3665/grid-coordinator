@@ -1,0 +1,102 @@
+{
+  "demand_spike_one": {
+    "no_agent": {
+      "mode": "no_agent",
+      "scenario": "demand_spike_one",
+      "ticks": 60,
+      "total_shed_mw": 39.79,
+      "peak_freq_excursion_hz": 0.2435,
+      "cascade_events": 0,
+      "actions_taken": 0,
+      "wall_clock_sec": 0.0,
+      "damage": 1257.29,
+      "score": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "scenario": "demand_spike_one",
+      "ticks": 60,
+      "total_shed_mw": 48.79,
+      "peak_freq_excursion_hz": 0.2571,
+      "cascade_events": 0,
+      "actions_taken": 1,
+      "wall_clock_sec": 0.0,
+      "damage": 1334.29,
+      "score": null
+    },
+    "heuristic": {
+      "mode": "heuristic",
+      "scenario": "demand_spike_one",
+      "ticks": 60,
+      "total_shed_mw": 39.79,
+      "peak_freq_excursion_hz": 0.2435,
+      "cascade_events": 0,
+      "actions_taken": 0,
+      "wall_clock_sec": 0.9,
+      "damage": 1257.29,
+      "score": null
+    },
+    "llm_react": {
+      "mode": "llm_react",
+      "scenario": "demand_spike_one",
+      "ticks": 60,
+      "total_shed_mw": 39.79,
+      "peak_freq_excursion_hz": 0.2435,
+      "cascade_events": 0,
+      "actions_taken": 0,
+      "wall_clock_sec": 569.52,
+      "damage": 1257.29,
+      "score": null
+    }
+  },
+  "cluster_rise": {
+    "no_agent": {
+      "mode": "no_agent",
+      "scenario": "cluster_rise",
+      "ticks": 60,
+      "total_shed_mw": 49.25,
+      "peak_freq_excursion_hz": 0.2564,
+      "cascade_events": 0,
+      "actions_taken": 0,
+      "wall_clock_sec": 0.0,
+      "damage": 1331.25,
+      "score": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "scenario": "cluster_rise",
+      "ticks": 60,
+      "total_shed_mw": 99.97,
+      "peak_freq_excursion_hz": 0.295,
+      "cascade_events": 0,
+      "actions_taken": 4,
+      "wall_clock_sec": 0.0,
+      "damage": 1574.97,
+      "score": null
+    },
+    "heuristic": {
+      "mode": "heuristic",
+      "scenario": "cluster_rise",
+      "ticks": 60,
+      "total_shed_mw": 49.25,
+      "peak_freq_excursion_hz": 0.2564,
+      "cascade_events": 0,
+      "actions_taken": 0,
+      "wall_clock_sec": 2.16,
+      "damage": 1331.25,
+      "score": null
+    },
+    "llm_react": {
+      "mode": "llm_react",
+      "scenario": "cluster_rise",
+      "ticks": 60,
+      "total_shed_mw": 49.25,
+      "peak_freq_excursion_hz": 0.2564,
+      "cascade_events": 0,
+      "actions_taken": 3,
+      "wall_clock_sec": 717.96,
+      "damage": 1331.25,
+      "score": null
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{"tick": 0, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99273319013849, "tick_damage": 36.334049307562566, "cum_damage": 36.334049307562566}
+{"tick": 1, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99543377528654, "tick_damage": 22.831123567286227, "cum_damage": 59.16517287484879}
+{"tick": 2, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.990364717598204, "tick_damage": 48.17641200897782, "cum_damage": 107.34158488382661}
+{"tick": 3, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.999289768272774, "tick_damage": 3.5511586361280933, "cum_damage": 110.8927435199547}
+{"tick": 4, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99580288358355, "tick_damage": 20.98558208224688, "cum_damage": 131.87832560220158}
+{"tick": 5, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99795020171966, "tick_damage": 10.248991401695662, "cum_damage": 142.12731700389725}
+{"tick": 6, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.994333250655956, "tick_damage": 28.333746720221598, "cum_damage": 170.46106372411884}
+{"tick": 7, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00236941565345, "tick_damage": 11.84707826723752, "cum_damage": 182.30814199135636}
+{"tick": 8, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.003363709902246, "tick_damage": 16.818549511228298, "cum_damage": 199.12669150258466}
+{"tick": 9, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00952850124443, "tick_damage": 47.64250622216082, "cum_damage": 246.76919772474548}
+{"tick": 10, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00307536818947, "tick_damage": 15.376840947354253, "cum_damage": 262.14603867209973}
+{"tick": 11, "mode": "no_agent", "actions": [], "shed_mw": 6.615279612162027, "frequency": 59.92414033040158, "tick_damage": 385.913627604274, "cum_damage": 648.0596662763737}
+{"tick": 12, "mode": "no_agent", "actions": [], "shed_mw": 8.0, "frequency": 59.86029358312923, "tick_damage": 706.5320843538645, "cum_damage": 1354.5917506302383}
+{"tick": 13, "mode": "no_agent", "actions": [], "shed_mw": 8.0, "frequency": 59.81075232846294, "tick_damage": 954.2383576853028, "cum_damage": 2308.830108315541}
+{"tick": 14, "mode": "no_agent", "actions": [], "shed_mw": 8.0, "frequency": 59.783031253889234, "tick_damage": 1092.8437305538282, "cum_damage": 3401.6738388693693}
+{"tick": 15, "mode": "no_agent", "actions": [], "shed_mw": 8.0, "frequency": 59.75648797265857, "tick_damage": 1225.5601367071565, "cum_damage": 4627.233975576526}
+{"tick": 16, "mode": "no_agent", "actions": [], "shed_mw": 0.45055516985142674, "frequency": 59.82875032035836, "tick_damage": 856.6989533780529, "cum_damage": 5483.9329289545785}
+{"tick": 17, "mode": "no_agent", "actions": [], "shed_mw": 0.40970082911522354, "frequency": 59.88749432602645, "tick_damage": 562.9380706968715, "cum_damage": 6046.87099965145}
+{"tick": 18, "mode": "no_agent", "actions": [], "shed_mw": 0.31842685954066496, "frequency": 59.919645547195344, "tick_damage": 402.0906908828197, "cum_damage": 6448.96169053427}
+{"tick": 19, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.94214884884518, "tick_damage": 289.2557557741071, "cum_damage": 6738.2174463083775}
+{"tick": 20, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.95614359516024, "tick_damage": 219.28202419879028, "cum_damage": 6957.499470507168}
+{"tick": 21, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.97153474968051, "tick_damage": 142.32625159745993, "cum_damage": 7099.825722104628}
+{"tick": 22, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.975768726324645, "tick_damage": 121.15636837677357, "cum_damage": 7220.982090481401}
+{"tick": 23, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.987974423288314, "tick_damage": 60.12788355842957, "cum_damage": 7281.109974039831}
+{"tick": 24, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00047984179447, "tick_damage": 2.3992089723634535, "cum_damage": 7283.509183012195}
+{"tick": 25, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.006204439298486, "tick_damage": 31.022196492429543, "cum_damage": 7314.531379504624}
+{"tick": 26, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.003914498672955, "tick_damage": 19.572493364776733, "cum_damage": 7334.103872869401}
+{"tick": 27, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.005601902279565, "tick_damage": 28.00951139782626, "cum_damage": 7362.113384267227}
+{"tick": 28, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99806123569172, "tick_damage": 9.69382154138998, "cum_damage": 7371.807205808617}
+{"tick": 29, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00676915221394, "tick_damage": 33.84576106970627, "cum_damage": 7405.652966878323}
+{"tick": 30, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.008661582795604, "tick_damage": 43.30791397801903, "cum_damage": 7448.960880856343}
+{"tick": 31, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00193155781924, "tick_damage": 9.657789096202407, "cum_damage": 7458.618669952545}
+{"tick": 32, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00782535878105, "tick_damage": 39.126793905239765, "cum_damage": 7497.745463857785}
+{"tick": 33, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.007751727457936, "tick_damage": 38.758637289681985, "cum_damage": 7536.504101147467}
+{"tick": 34, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99895600808684, "tick_damage": 5.219959565785359, "cum_damage": 7541.724060713253}
+{"tick": 35, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00082210424416, "tick_damage": 4.110521220788144, "cum_damage": 7545.834581934041}
+{"tick": 36, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99686768249912, "tick_damage": 15.661587504389729, "cum_damage": 7561.496169438431}
+{"tick": 37, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99953976637232, "tick_damage": 2.301168138387766, "cum_damage": 7563.797337576819}
+{"tick": 38, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.996955794198996, "tick_damage": 15.221029005019204, "cum_damage": 7579.018366581838}
+{"tick": 39, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00178227791589, "tick_damage": 8.9113895794668, "cum_damage": 7587.929756161305}
+{"tick": 40, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 60.00367930113331, "tick_damage": 18.396505666551377, "cum_damage": 7606.326261827856}
+{"tick": 41, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.996077089698964, "tick_damage": 19.614551505178213, "cum_damage": 7625.940813333034}
+{"tick": 42, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99735503344811, "tick_damage": 13.224832759455296, "cum_damage": 7639.16564609249}
+{"tick": 43, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.9941708232057, "tick_damage": 29.145883971501974, "cum_damage": 7668.311530063992}
+{"tick": 44, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99677364749588, "tick_damage": 16.131762520608106, "cum_damage": 7684.4432925846}
+{"tick": 45, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99971876077766, "tick_damage": 1.4061961116951238, "cum_damage": 7685.849488696295}
+{"tick": 46, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.995854932017046, "tick_damage": 20.72533991476888, "cum_damage": 7706.574828611064}
+{"tick": 47, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99357629542369, "tick_damage": 32.118522881532385, "cum_damage": 7738.693351492596}
+{"tick": 48, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99815881561246, "tick_damage": 9.205921937684991, "cum_damage": 7747.899273430281}
+{"tick": 49, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99156678079638, "tick_damage": 42.16609601808585, "cum_damage": 7790.065369448367}
+{"tick": 50, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.9877119762175, "tick_damage": 61.44011891251466, "cum_damage": 7851.505488360882}
+{"tick": 51, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99078786514394, "tick_damage": 46.06067428028382, "cum_damage": 7897.566162641166}
+{"tick": 52, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99678289561539, "tick_damage": 16.08552192305268, "cum_damage": 7913.651684564218}
+{"tick": 53, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99293187801965, "tick_damage": 35.34060990176613, "cum_damage": 7948.992294465985}
+{"tick": 54, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.988735377790405, "tick_damage": 56.323111047973384, "cum_damage": 8005.3154055139585}
+{"tick": 55, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.98506034233064, "tick_damage": 74.69828834679504, "cum_damage": 8080.013693860754}
+{"tick": 56, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.992544718050205, "tick_damage": 37.27640974897639, "cum_damage": 8117.29010360973}
+{"tick": 57, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.989579989016036, "tick_damage": 52.10005491981917, "cum_damage": 8169.390158529549}
+{"tick": 58, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.99872266948086, "tick_damage": 6.386652595686826, "cum_damage": 8175.776811125235}
+{"tick": 59, "mode": "no_agent", "actions": [], "shed_mw": 0.0, "frequency": 59.998242149900314, "tick_damage": 8.789250498431045, "cum_damage": 8184.566061623666}
+{"tick": 0, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99273319013849, "tick_damage": 36.334049307562566, "cum_damage": 36.334049307562566}
+{"tick": 1, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99543377528654, "tick_damage": 22.831123567286227, "cum_damage": 59.16517287484879}
+{"tick": 2, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.990364717598204, "tick_damage": 48.17641200897782, "cum_damage": 107.34158488382661}
+{"tick": 3, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.999289768272774, "tick_damage": 3.5511586361280933, "cum_damage": 110.8927435199547}
+{"tick": 4, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99580288358355, "tick_damage": 20.98558208224688, "cum_damage": 131.87832560220158}
+{"tick": 5, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99795020171966, "tick_damage": 10.248991401695662, "cum_damage": 142.12731700389725}
+{"tick": 6, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.994333250655956, "tick_damage": 28.333746720221598, "cum_damage": 170.46106372411884}
+{"tick": 7, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00236941565345, "tick_damage": 11.84707826723752, "cum_damage": 182.30814199135636}
+{"tick": 8, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.003363709902246, "tick_damage": 16.818549511228298, "cum_damage": 199.12669150258466}
+{"tick": 9, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00952850124443, "tick_damage": 47.64250622216082, "cum_damage": 246.76919772474548}
+{"tick": 10, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00307536818947, "tick_damage": 15.376840947354253, "cum_damage": 262.14603867209973}
+{"tick": 11, "mode": "heuristic", "actions": [], "shed_mw": 6.615279612162027, "frequency": 59.92414033040158, "tick_damage": 385.913627604274, "cum_damage": 648.0596662763737}
+{"tick": 12, "mode": "heuristic", "actions": [], "shed_mw": 8.0, "frequency": 59.86029358312923, "tick_damage": 706.5320843538645, "cum_damage": 1354.5917506302383}
+{"tick": 13, "mode": "heuristic", "actions": [], "shed_mw": 8.0, "frequency": 59.81075232846294, "tick_damage": 954.2383576853028, "cum_damage": 2308.830108315541}
+{"tick": 14, "mode": "heuristic", "actions": [], "shed_mw": 8.0, "frequency": 59.783031253889234, "tick_damage": 1092.8437305538282, "cum_damage": 3401.6738388693693}
+{"tick": 15, "mode": "heuristic", "actions": [], "shed_mw": 8.0, "frequency": 59.75648797265857, "tick_damage": 1225.5601367071565, "cum_damage": 4627.233975576526}
+{"tick": 16, "mode": "heuristic", "actions": [], "shed_mw": 0.45055516985142674, "frequency": 59.82875032035836, "tick_damage": 856.6989533780529, "cum_damage": 5483.9329289545785}
+{"tick": 17, "mode": "heuristic", "actions": [], "shed_mw": 0.40970082911522354, "frequency": 59.88749432602645, "tick_damage": 562.9380706968715, "cum_damage": 6046.87099965145}
+{"tick": 18, "mode": "heuristic", "actions": [], "shed_mw": 0.31842685954066496, "frequency": 59.919645547195344, "tick_damage": 402.0906908828197, "cum_damage": 6448.96169053427}
+{"tick": 19, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.94214884884518, "tick_damage": 289.2557557741071, "cum_damage": 6738.2174463083775}
+{"tick": 20, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.95614359516024, "tick_damage": 219.28202419879028, "cum_damage": 6957.499470507168}
+{"tick": 21, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.97153474968051, "tick_damage": 142.32625159745993, "cum_damage": 7099.825722104628}
+{"tick": 22, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.975768726324645, "tick_damage": 121.15636837677357, "cum_damage": 7220.982090481401}
+{"tick": 23, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.987974423288314, "tick_damage": 60.12788355842957, "cum_damage": 7281.109974039831}
+{"tick": 24, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00047984179447, "tick_damage": 2.3992089723634535, "cum_damage": 7283.509183012195}
+{"tick": 25, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.006204439298486, "tick_damage": 31.022196492429543, "cum_damage": 7314.531379504624}
+{"tick": 26, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.003914498672955, "tick_damage": 19.572493364776733, "cum_damage": 7334.103872869401}
+{"tick": 27, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.005601902279565, "tick_damage": 28.00951139782626, "cum_damage": 7362.113384267227}
+{"tick": 28, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99806123569172, "tick_damage": 9.69382154138998, "cum_damage": 7371.807205808617}
+{"tick": 29, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00676915221394, "tick_damage": 33.84576106970627, "cum_damage": 7405.652966878323}
+{"tick": 30, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.008661582795604, "tick_damage": 43.30791397801903, "cum_damage": 7448.960880856343}
+{"tick": 31, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00193155781924, "tick_damage": 9.657789096202407, "cum_damage": 7458.618669952545}
+{"tick": 32, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00782535878105, "tick_damage": 39.126793905239765, "cum_damage": 7497.745463857785}
+{"tick": 33, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.007751727457936, "tick_damage": 38.758637289681985, "cum_damage": 7536.504101147467}
+{"tick": 34, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99895600808684, "tick_damage": 5.219959565785359, "cum_damage": 7541.724060713253}
+{"tick": 35, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00082210424416, "tick_damage": 4.110521220788144, "cum_damage": 7545.834581934041}
+{"tick": 36, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99686768249912, "tick_damage": 15.661587504389729, "cum_damage": 7561.496169438431}
+{"tick": 37, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99953976637232, "tick_damage": 2.301168138387766, "cum_damage": 7563.797337576819}
+{"tick": 38, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.996955794198996, "tick_damage": 15.221029005019204, "cum_damage": 7579.018366581838}
+{"tick": 39, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00178227791589, "tick_damage": 8.9113895794668, "cum_damage": 7587.929756161305}
+{"tick": 40, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 60.00367930113331, "tick_damage": 18.396505666551377, "cum_damage": 7606.326261827856}
+{"tick": 41, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.996077089698964, "tick_damage": 19.614551505178213, "cum_damage": 7625.940813333034}
+{"tick": 42, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99735503344811, "tick_damage": 13.224832759455296, "cum_damage": 7639.16564609249}
+{"tick": 43, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.9941708232057, "tick_damage": 29.145883971501974, "cum_damage": 7668.311530063992}
+{"tick": 44, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99677364749588, "tick_damage": 16.131762520608106, "cum_damage": 7684.4432925846}
+{"tick": 45, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99971876077766, "tick_damage": 1.4061961116951238, "cum_damage": 7685.849488696295}
+{"tick": 46, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.995854932017046, "tick_damage": 20.72533991476888, "cum_damage": 7706.574828611064}
+{"tick": 47, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99357629542369, "tick_damage": 32.118522881532385, "cum_damage": 7738.693351492596}
+{"tick": 48, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99815881561246, "tick_damage": 9.205921937684991, "cum_damage": 7747.899273430281}
+{"tick": 49, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99156678079638, "tick_damage": 42.16609601808585, "cum_damage": 7790.065369448367}
+{"tick": 50, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.9877119762175, "tick_damage": 61.44011891251466, "cum_damage": 7851.505488360882}
+{"tick": 51, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99078786514394, "tick_damage": 46.06067428028382, "cum_damage": 7897.566162641166}
+{"tick": 52, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99678289561539, "tick_damage": 16.08552192305268, "cum_damage": 7913.651684564218}
+{"tick": 53, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99293187801965, "tick_damage": 35.34060990176613, "cum_damage": 7948.992294465985}
+{"tick": 54, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.988735377790405, "tick_damage": 56.323111047973384, "cum_damage": 8005.3154055139585}
+{"tick": 55, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.98506034233064, "tick_damage": 74.69828834679504, "cum_damage": 8080.013693860754}
+{"tick": 56, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.992544718050205, "tick_damage": 37.27640974897639, "cum_damage": 8117.29010360973}
+{"tick": 57, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.989579989016036, "tick_damage": 52.10005491981917, "cum_damage": 8169.390158529549}
+{"tick": 58, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.99872266948086, "tick_damage": 6.386652595686826, "cum_damage": 8175.776811125235}
+{"tick": 59, "mode": "heuristic", "actions": [], "shed_mw": 0.0, "frequency": 59.998242149900314, "tick_damage": 8.789250498431045, "cum_damage": 8184.566061623666}
+{"tick": 0, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99273319013849, "tick_damage": 36.334049307562566, "cum_damage": 36.334049307562566, "predicted_damage": 246.76919772474548, "no_op_damage": 246.76919772474548}
+{"tick": 1, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99543377528654, "tick_damage": 22.831123567286227, "cum_damage": 59.16517287484879, "predicted_damage": 225.81198936453717, "no_op_damage": 225.81198936453717}
+{"tick": 2, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.990364717598204, "tick_damage": 48.17641200897782, "cum_damage": 107.34158488382661, "predicted_damage": 588.8944934015249, "no_op_damage": 588.8944934015249}
+{"tick": 3, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.999289768272774, "tick_damage": 3.5511586361280933, "cum_damage": 110.8927435199547, "predicted_damage": 1247.2501657464118, "no_op_damage": 1247.2501657464118}
+{"tick": 4, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99580288358355, "tick_damage": 20.98558208224688, "cum_damage": 131.87832560220158, "predicted_damage": 2197.9373647955863, "no_op_damage": 2197.9373647955863}
+{"tick": 5, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99795020171966, "tick_damage": 10.248991401695662, "cum_damage": 142.12731700389725, "predicted_damage": 3269.7955132671677, "no_op_damage": 3269.7955132671677}
+{"tick": 6, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.994333250655956, "tick_damage": 28.333746720221598, "cum_damage": 170.46106372411884, "predicted_damage": 4485.1066585726285, "no_op_damage": 4485.1066585726285}
+{"tick": 7, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00236941565345, "tick_damage": 11.84707826723752, "cum_damage": 182.30814199135636, "predicted_damage": 5313.47186523046, "no_op_damage": 5313.47186523046}
+{"tick": 8, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.003363709902246, "tick_damage": 16.818549511228298, "cum_damage": 199.12669150258466, "predicted_damage": 5864.562857660094, "no_op_damage": 5864.562857660094}
+{"tick": 9, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00952850124443, "tick_damage": 47.64250622216082, "cum_damage": 246.76919772474548, "predicted_damage": 6249.834999031686, "no_op_damage": 6249.834999031686}
+{"tick": 10, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00307536818947, "tick_damage": 15.376840947354253, "cum_damage": 262.14603867209973, "predicted_damage": 6491.448248583632, "no_op_damage": 6491.448248583632}
+{"tick": 11, "mode": "mpc_oracle", "actions": [], "shed_mw": 6.615279612162027, "frequency": 59.92414033040158, "tick_damage": 385.913627604274, "cum_damage": 648.0596662763737, "predicted_damage": 6695.3534318350685, "no_op_damage": 6695.3534318350685}
+{"tick": 12, "mode": "mpc_oracle", "actions": [], "shed_mw": 8.0, "frequency": 59.86029358312923, "tick_damage": 706.5320843538645, "cum_damage": 1354.5917506302383, "predicted_damage": 6451.766055828255, "no_op_damage": 6451.766055828255}
+{"tick": 13, "mode": "mpc_oracle", "actions": [], "shed_mw": 8.0, "frequency": 59.81075232846294, "tick_damage": 954.2383576853028, "cum_damage": 2308.830108315541, "predicted_damage": 5866.390339851164, "no_op_damage": 5866.390339851164}
+{"tick": 14, "mode": "mpc_oracle", "actions": [], "shed_mw": 8.0, "frequency": 59.783031253889234, "tick_damage": 1092.8437305538282, "cum_damage": 3401.6738388693693, "predicted_damage": 4972.27986572429, "no_op_damage": 4972.27986572429}
+{"tick": 15, "mode": "mpc_oracle", "actions": [], "shed_mw": 8.0, "frequency": 59.75648797265857, "tick_damage": 1225.5601367071565, "cum_damage": 4627.233975576526, "predicted_damage": 3881.8353441428235, "no_op_damage": 3881.8353441428235}
+{"tick": 16, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.45055516985142674, "frequency": 59.82875032035836, "tick_damage": 856.6989533780529, "cum_damage": 5483.9329289545785, "predicted_damage": 2687.2974039280966, "no_op_damage": 2687.2974039280966}
+{"tick": 17, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.40970082911522354, "frequency": 59.88749432602645, "tick_damage": 562.9380706968715, "cum_damage": 6046.87099965145, "predicted_damage": 1850.1709439148212, "no_op_damage": 1850.1709439148212}
+{"tick": 18, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.31842685954066496, "frequency": 59.919645547195344, "tick_damage": 402.0906908828197, "cum_damage": 6448.96169053427, "predicted_damage": 1315.2423846157762, "no_op_damage": 1315.2423846157762}
+{"tick": 19, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.94214884884518, "tick_damage": 289.2557557741071, "cum_damage": 6738.2174463083775, "predicted_damage": 922.8455152743466, "no_op_damage": 922.8455152743466}
+{"tick": 20, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.95614359516024, "tick_damage": 219.28202419879028, "cum_damage": 6957.499470507168, "predicted_damage": 667.4355205699455, "no_op_damage": 667.4355205699455}
+{"tick": 21, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.97153474968051, "tick_damage": 142.32625159745993, "cum_damage": 7099.825722104628, "predicted_damage": 491.46141034917434, "no_op_damage": 491.46141034917434}
+{"tick": 22, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.975768726324645, "tick_damage": 121.15636837677357, "cum_damage": 7220.982090481401, "predicted_damage": 358.7929478479168, "no_op_damage": 358.7929478479168}
+{"tick": 23, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.987974423288314, "tick_damage": 60.12788355842957, "cum_damage": 7281.109974039831, "predicted_damage": 276.763373376383, "no_op_damage": 276.763373376383}
+{"tick": 24, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00047984179447, "tick_damage": 2.3992089723634535, "cum_damage": 7283.509183012195, "predicted_damage": 255.39412710763543, "no_op_damage": 255.39412710763543}
+{"tick": 25, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.006204439298486, "tick_damage": 31.022196492429543, "cum_damage": 7314.531379504624, "predicted_damage": 258.21487770105733, "no_op_damage": 258.21487770105733}
+{"tick": 26, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.003914498672955, "tick_damage": 19.572493364776733, "cum_damage": 7334.103872869401, "predicted_damage": 231.30320242941593, "no_op_damage": 231.30320242941593}
+{"tick": 27, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.005601902279565, "tick_damage": 28.00951139782626, "cum_damage": 7362.113384267227, "predicted_damage": 227.39229656902893, "no_op_damage": 227.39229656902893}
+{"tick": 28, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99806123569172, "tick_damage": 9.69382154138998, "cum_damage": 7371.807205808617, "predicted_damage": 201.68395330959044, "no_op_damage": 201.68395330959044}
+{"tick": 29, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00676915221394, "tick_damage": 33.84576106970627, "cum_damage": 7405.652966878323, "predicted_damage": 207.21116077321966, "no_op_damage": 207.21116077321966}
+{"tick": 30, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.008661582795604, "tick_damage": 43.30791397801903, "cum_damage": 7448.960880856343, "predicted_damage": 182.2767892829802, "no_op_damage": 182.2767892829802}
+{"tick": 31, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00193155781924, "tick_damage": 9.657789096202407, "cum_damage": 7458.618669952545, "predicted_damage": 157.36538097151254, "no_op_damage": 157.36538097151254}
+{"tick": 32, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00782535878105, "tick_damage": 39.126793905239765, "cum_damage": 7497.745463857785, "predicted_damage": 167.32214338048834, "no_op_damage": 167.32214338048834}
+{"tick": 33, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.007751727457936, "tick_damage": 38.758637289681985, "cum_damage": 7536.504101147467, "predicted_damage": 141.42018223470387, "no_op_damage": 141.42018223470387}
+{"tick": 34, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99895600808684, "tick_damage": 5.219959565785359, "cum_damage": 7541.724060713253, "predicted_damage": 131.80742891652386, "no_op_damage": 131.80742891652386}
+{"tick": 35, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00082210424416, "tick_damage": 4.110521220788144, "cum_damage": 7545.834581934041, "predicted_damage": 142.7192318713466, "no_op_damage": 142.7192318713466}
+{"tick": 36, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99686768249912, "tick_damage": 15.661587504389729, "cum_damage": 7561.496169438431, "predicted_damage": 140.0149067622536, "no_op_damage": 140.0149067622536}
+{"tick": 37, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99953976637232, "tick_damage": 2.301168138387766, "cum_damage": 7563.797337576819, "predicted_damage": 145.07865917263274, "no_op_damage": 145.07865917263274}
+{"tick": 38, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.996955794198996, "tick_damage": 15.221029005019204, "cum_damage": 7579.018366581838, "predicted_damage": 174.89601391577736, "no_op_damage": 174.89601391577736}
+{"tick": 39, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00178227791589, "tick_damage": 8.9113895794668, "cum_damage": 7587.929756161305, "predicted_damage": 168.88090684844315, "no_op_damage": 168.88090684844315}
+{"tick": 40, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 60.00367930113331, "tick_damage": 18.396505666551377, "cum_damage": 7606.326261827856, "predicted_damage": 202.1356132870622, "no_op_damage": 202.1356132870622}
+{"tick": 41, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.996077089698964, "tick_damage": 19.614551505178213, "cum_damage": 7625.940813333034, "predicted_damage": 245.17922653302548, "no_op_damage": 245.17922653302548}
+{"tick": 42, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99735503344811, "tick_damage": 13.224832759455296, "cum_damage": 7639.16564609249, "predicted_damage": 271.6253493081311, "no_op_damage": 271.6253493081311}
+{"tick": 43, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.9941708232057, "tick_damage": 29.145883971501974, "cum_damage": 7668.311530063992, "predicted_damage": 274.4860384717285, "no_op_damage": 274.4860384717285}
+{"tick": 44, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99677364749588, "tick_damage": 16.131762520608106, "cum_damage": 7684.4432925846, "predicted_damage": 280.68076440199263, "no_op_damage": 280.68076440199263}
+{"tick": 45, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99971876077766, "tick_damage": 1.4061961116951238, "cum_damage": 7685.849488696295, "predicted_damage": 320.8721129293579, "no_op_damage": 320.8721129293579}
+{"tick": 46, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.995854932017046, "tick_damage": 20.72533991476888, "cum_damage": 7706.574828611064, "predicted_damage": 394.1642051644578, "no_op_damage": 394.1642051644578}
+{"tick": 47, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99357629542369, "tick_damage": 32.118522881532385, "cum_damage": 7738.693351492596, "predicted_damage": 410.71527499866534, "no_op_damage": 410.71527499866534}
+{"tick": 48, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99815881561246, "tick_damage": 9.205921937684991, "cum_damage": 7747.899273430281, "predicted_damage": 430.6968070369521, "no_op_damage": 430.6968070369521}
+{"tick": 49, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99156678079638, "tick_damage": 42.16609601808585, "cum_damage": 7790.065369448367, "predicted_damage": 427.87753769495396, "no_op_damage": 427.87753769495396}
+{"tick": 50, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.9877119762175, "tick_damage": 61.44011891251466, "cum_damage": 7851.505488360882, "predicted_damage": 394.50069217529915, "no_op_damage": 394.50069217529915}
+{"tick": 51, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99078786514394, "tick_damage": 46.06067428028382, "cum_damage": 7897.566162641166, "predicted_damage": 359.31767246744073, "no_op_damage": 359.31767246744073}
+{"tick": 52, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99678289561539, "tick_damage": 16.08552192305268, "cum_damage": 7913.651684564218, "predicted_damage": 342.05307923875444, "no_op_damage": 342.05307923875444}
+{"tick": 53, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99293187801965, "tick_damage": 35.34060990176613, "cum_damage": 7948.992294465985, "predicted_damage": 345.8695978482374, "no_op_damage": 345.8695978482374}
+{"tick": 54, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.988735377790405, "tick_damage": 56.323111047973384, "cum_damage": 8005.3154055139585, "predicted_damage": 315.7669406564401, "no_op_damage": 315.7669406564401}
+{"tick": 55, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.98506034233064, "tick_damage": 74.69828834679504, "cum_damage": 8080.013693860754, "predicted_damage": 269.602383588522, "no_op_damage": 269.602383588522}
+{"tick": 56, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.992544718050205, "tick_damage": 37.27640974897639, "cum_damage": 8117.29010360973, "predicted_damage": 241.32209456392167, "no_op_damage": 241.32209456392167}
+{"tick": 57, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.989579989016036, "tick_damage": 52.10005491981917, "cum_damage": 8169.390158529549, "predicted_damage": 219.32033589726734, "no_op_damage": 219.32033589726734}
+{"tick": 58, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.99872266948086, "tick_damage": 6.386652595686826, "cum_damage": 8175.776811125235, "predicted_damage": 169.82956606968918, "no_op_damage": 169.82956606968918}
+{"tick": 59, "mode": "mpc_oracle", "actions": [], "shed_mw": 0.0, "frequency": 59.998242149900314, "tick_damage": 8.789250498431045, "cum_damage": 8184.566061623666, "predicted_damage": 165.63841625912295, "no_op_damage": 165.63841625912295}
