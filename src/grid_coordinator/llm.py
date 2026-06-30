@@ -37,12 +37,26 @@ def _ollama_chat(messages: List[Dict], model: Optional[str] = None,
         "model": model or CONFIG.ollama_model,
         "messages": messages,
         "stream": False,
-        "options": {"temperature": 0.05, "num_predict": 350},
+        # num_predict 350 was too small — qwen often cuts off mid-sentence on
+        # longer telemetry/history summaries. 800 is safe and still snappy.
+        "options": {"temperature": 0.05, "num_predict": 800},
     }
     r = httpx.post(url, json=payload, timeout=timeout)
     r.raise_for_status()
     data = r.json()
     return data.get("message", {}).get("content", "").strip()
+
+
+def warm_up_ollama() -> tuple[bool, str]:
+    """Issue a tiny call to load the model into VRAM. Returns (ok, message)."""
+    try:
+        out = _ollama_chat(
+            [{"role": "user", "content": "Reply with exactly: OK"}],
+            timeout=180.0,
+        )
+        return True, out[:40]
+    except Exception as e:
+        return False, f"{type(e).__name__}: {e}"
 
 
 # ------------------------- Mock -----------------------------
@@ -152,10 +166,18 @@ def _operator_chat_response(messages: List[Dict]) -> str:
             return "Current telemetry — " + "; ".join(parts) + "."
 
         if tool == "get_history":
-            n = len(payload.get("_history", []))
-            return (f"I pulled the last {n} tick decisions. The most recent picks "
-                    f"have been to lower B's trigger to 86 MW. The agent's score has "
-                    f"been around -15 (limited by the high cascade-risk environment).")
+            hist = payload.get("_history", [])
+            n = len(hist)
+            if n == 0:
+                return ("No tick history yet — run a scenario or /tick first, then ask again.")
+            # Summarise the most recent N: how many ticks took action, latest chosen plan
+            with_actions = sum(1 for h in hist if h.get("chosen_plan"))
+            latest = hist[-1]
+            latest_plan = latest.get("chosen_plan") or []
+            plan_desc = f"{len(latest_plan)} action(s)" if latest_plan else "no action"
+            return (f"Last {n} tick(s): the agent took action in {with_actions} of them. "
+                    f"Most recent decision (tick {latest.get('tick')}): {plan_desc} "
+                    f"with score {latest.get('chosen_score')}.")
 
         if tool == "explain_tick":
             t = payload.get("tick")
@@ -243,16 +265,9 @@ def _operator_chat_response(messages: List[Dict]) -> str:
             return json.dumps({"tool": "benchmark_scenario",
                                "args": {"scenario": scen, "include_llm": include_llm}})
 
-    # Forecast intent first - "at risk", "predict" etc are more specific than other keywords
-    if any(w in user for w in ["forecast", "predict", "at risk", "going to", "what's coming", "what is coming"]):
-        return json.dumps({"tool": "forecast_now", "args": {}})
-
-    # Check history next - terms like "decisions" / "summary" are more specific
-    if has(history_keywords):
-        m = re.search(r"last\s+(\d+)", user)
-        n = int(m.group(1)) if m else 5
-        return json.dumps({"tool": "get_history", "args": {"n": n}})
-
+    # Plot intent has highest priority — if the user wants a visual, give them
+    # one, even if their sentence also contains words like "forecast" or "show".
+    # Example: "forecast the load for S01 and plot it" → plot_loads, not forecast_now.
     if has(plot_keywords) or ("show" in user and "me" in user and ("load" in user or "plot" in user or "graph" in user)):
         subs = []
         # Match S01..S99 substations
@@ -271,6 +286,16 @@ def _operator_chat_response(messages: List[Dict]) -> str:
         n = int(m.group(1)) if m else 20
         return json.dumps({"tool": "plot_loads",
                            "args": {"substations": subs, "last_n_ticks": n}})
+
+    # Forecast intent — "at risk", "predict" etc are more specific than other keywords
+    if any(w in user for w in ["forecast", "predict", "at risk", "going to", "what's coming", "what is coming"]):
+        return json.dumps({"tool": "forecast_now", "args": {}})
+
+    # History — terms like "decisions" / "summary" are more specific
+    if has(history_keywords):
+        m = re.search(r"last\s+(\d+)", user)
+        n = int(m.group(1)) if m else 5
+        return json.dumps({"tool": "get_history", "args": {"n": n}})
 
     if has(telem_keywords):
         return json.dumps({"tool": "get_telemetry", "args": {}})

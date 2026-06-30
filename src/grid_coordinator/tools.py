@@ -436,16 +436,26 @@ Available tools (call ONE per turn by emitting JSON ONLY, no prose):
 3) plot_loads(substations=null, last_n_ticks=20) -> generates a PNG plot of load & trigger; image is attached to the response
 4) explain_tick(tick=null) -> full decision trace for a tick (null = latest)
 5) forecast_now(top_n=5) -> the Forecaster's current per-substation projection (predicted_peak_mw, ticks_to_violation, cascade_risk)
-6) run_scenario(scenario, ticks=20) -> inject a stress scenario for N ticks. Available: calm, heat_wave, demand_spike_one, cold_snap, cluster_rise
+6) run_scenario(scenario, ticks=20) -> inject a stress scenario for N ticks. Available scenarios:
+     - calm                     : nominal load, no stress
+     - heat_wave                : sustained high demand across all substations
+     - demand_spike_one         : sharp spike on a single substation
+     - cold_snap                : sustained spike from heating load
+     - cluster_rise             : correlated rise across a substation cluster
+     - predictable_peak_storm   : periodic, forecastable peaks — agent should pre-empt
+     - recurring_storm          : repeating peak pattern for long-horizon testing
+     - fakeout_storm            : head-fake demand drops mid-rise; tests RAG precedents
+     - shifted_cluster          : 4-substation cluster rise where only S08 has reduced capacity
 7) compare_scenario(scenario, ticks=25) -> runs the scenario WITH and WITHOUT the agent and returns metrics + a comparison plot (image attached)
 8) benchmark_scenario(scenario, ticks=null, include_llm=false) -> full evaluation harness: runs no_agent baseline, oracle ceiling, heuristic agent (and optionally LLM-ReAct agent). Returns damage metrics + performance score (0=baseline, 1=oracle) + comparison bar chart. include_llm=true is SLOW (~30-180s).
 
 To CALL a tool, return ONLY a JSON object like:
-  {"tool": "plot_loads", "args": {"substations": ["A","B","C"], "last_n_ticks": 20}}
+  {"tool": "plot_loads", "args": {"substations": ["S01","S02","S03"], "last_n_ticks": 20}}
+  {"tool": "run_scenario", "args": {"scenario": "predictable_peak_storm", "ticks": 25}}
+  {"tool": "forecast_now", "args": {"top_n": 5}}
 
-After tool results are returned to you, you may either call another tool OR
-give the FINAL plain-text answer to the operator. Plain text means: do not
-wrap it in JSON.
+After the tool result comes back, give the FINAL plain-text answer to the operator
+(do not wrap the final answer in JSON). Summarise the tool result faithfully.
 """.strip()
 
 

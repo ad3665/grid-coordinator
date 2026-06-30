@@ -1,9 +1,6 @@
 """MCP-style shared state. Holds the live frontier, retrieved evidence,
 forecast cache, procedural-memory updates, and gives each ToT branch an
 isolated simulator-state sandbox.
-
-In production this would run as a real MCP server. For the MVP we use an
-in-process class with the same interface and isolation guarantees.
 """
 from __future__ import annotations
 
@@ -16,16 +13,12 @@ from ..simulator import Simulator, SimulatorState
 
 @dataclass
 class BranchSandbox:
-    """A per-branch copy of simulator state. The branch only ever touches its copy."""
     branch_id: str
     snapshot: SimulatorState
     forecast_cache: Dict[str, Any] = field(default_factory=dict)
 
 
 class MCPState:
-    """Shared store. Snapshots the simulator at the start of each tick and hands
-    out branch-isolated copies on request."""
-
     def __init__(self, sim: Simulator):
         self.sim = sim
         self._snapshot: Optional[SimulatorState] = None
@@ -34,7 +27,6 @@ class MCPState:
         self.procedural_memory: List[str] = []
 
     def tick_start_snapshot(self) -> None:
-        """Take one snapshot at the start of a tick; all branches branch from this."""
         self._snapshot = self.sim.snapshot()
         self.frontier.clear()
         self.retrieved_evidence.clear()
@@ -44,9 +36,16 @@ class MCPState:
         return BranchSandbox(branch_id=branch_id, snapshot=copy.deepcopy(self._snapshot))
 
     def commit_to_real_simulator(self, plan: List[Dict]) -> None:
-        """Apply a chosen plan to the REAL simulator. Touched exactly once per tick."""
+        """Apply chosen plan to the real simulator. Touched once per tick."""
         for action in plan:
-            self.sim.set_trigger(action["substation"], action["mw"])
+            if not isinstance(action, dict) or "substation" not in action or "mw" not in action:
+                continue  # defensive: skip malformed LLM-emitted actions
+            kind = action.get("action", "set_trigger")
+            if kind == "dispatch_dr":
+                self.sim.dispatch_dr(action["substation"], action["mw"],
+                                     duration=action.get("duration", 8))
+            else:
+                self.sim.set_trigger(action["substation"], action["mw"])
 
     def add_procedural_lesson(self, lesson: str) -> None:
         if lesson:

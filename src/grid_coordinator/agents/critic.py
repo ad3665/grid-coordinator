@@ -1,14 +1,4 @@
-"""Critic — scores plans by simulating their outcome in a sandbox copy.
-
-For each candidate plan:
-  1) Snapshot the simulator.
-  2) Apply the plan's triggers.
-  3) Step the simulator forward EVAL_HORIZON ticks under the current scenario.
-  4) Measure: total shed, peak frequency excursion, min headroom.
-  5) Restore the snapshot.
-
-This is the MCP branch-sandbox pattern from Checkpoint 4.1.
-"""
+"""Critic — scores plans by simulating their outcome in a sandbox copy."""
 from __future__ import annotations
 
 import json
@@ -20,8 +10,7 @@ from ..llm import chat_json
 from ..config import CONFIG
 from ..safety import safety_check, SafetyCheckResult
 
-EVAL_HORIZON = 4  # ticks of mini-simulation per candidate plan (was 2 — 2 was
-#                  too short to see the oscillation cost from sudden shed)
+EVAL_HORIZON = 12   # ticks of mini-simulation per candidate plan
 
 
 @dataclass
@@ -32,16 +21,24 @@ class PlanScore:
     safety: SafetyCheckResult
 
 
-# Frequency target: 60 Hz +/- 0.5 Hz
 NOMINAL_HZ = 60.0
 HZ_BAND = 0.5
 
 
 def score_plan(plan: Dict, forecaster: Forecaster, current_triggers: Dict[str, float],
                scenario: Optional[str] = None) -> PlanScore:
-    """Score a plan by mini-simulating EVAL_HORIZON ticks with it applied."""
+    # Defensive: handle malformed LLM plans
+    if not isinstance(plan, dict):
+        return PlanScore(plan={"sequence": []}, score=-99999.0,
+                         components={"malformed_plan": 1.0}, safety=SafetyCheckResult(False, "non-dict plan"))
     sequence = plan.get("sequence", [])
-    sc = safety_check(sequence, current_triggers)
+    # Defensive: filter out any non-dict items (LLMs sometimes emit strings)
+    sequence = [a for a in sequence if isinstance(a, dict) and "substation" in a and "mw" in a]
+    # Split by action type so safety_check only sees trigger actions
+    trigger_actions = [a for a in sequence if a.get("action", "set_trigger") == "set_trigger"]
+    dr_actions = [a for a in sequence if a.get("action") == "dispatch_dr"]
+
+    sc = safety_check(trigger_actions, current_triggers)
     if not sc.ok:
         return PlanScore(plan=plan, score=-9999.0,
                          components={"safety_violation": 1.0}, safety=sc)
@@ -49,10 +46,14 @@ def score_plan(plan: Dict, forecaster: Forecaster, current_triggers: Dict[str, f
     sim = forecaster.sim
     snap = sim.snapshot()
     try:
-        # Apply the plan's triggers
-        for a in sequence:
+        # Apply trigger changes
+        for a in trigger_actions:
             sim.set_trigger(a["substation"], a["mw"])
-        # Step EVAL_HORIZON times under the current scenario
+        # Dispatch DR
+        for a in dr_actions:
+            sim.dispatch_dr(a["substation"], a["mw"],
+                            duration=a.get("duration", 8))
+
         total_shed = 0.0
         peak_excursion = 0.0
         min_headroom = 1e9
@@ -71,33 +72,33 @@ def score_plan(plan: Dict, forecaster: Forecaster, current_triggers: Dict[str, f
     finally:
         sim.restore(snap)
 
-    move_size = sum(abs((dict(current_triggers) | {a["substation"]: a["mw"]})[s] - current_triggers[s])
-                    for s in current_triggers for a in [{"substation": s, "mw": next((a["mw"] for a in sequence if a["substation"] == s), current_triggers[s])}])
-    # Simpler move-size calc
-    move_size = sum(abs(a["mw"] - current_triggers.get(a["substation"], a["mw"])) for a in sequence)
+    move_size = sum(abs(a.get("mw", 0)) for a in dr_actions)
+    move_size += sum(abs(a["mw"] - current_triggers.get(a["substation"], a["mw"])) for a in trigger_actions)
 
     components = {
         "sim_total_shed_mw": round(total_shed, 2),
         "sim_peak_freq_excursion_hz": round(peak_excursion, 4),
         "sim_min_headroom_mw": round(min_headroom, 2),
         "move_size": round(move_size, 2),
+        "dr_actions": len(dr_actions),
+        "trigger_actions": len(trigger_actions),
     }
-    # Score: penalise excursion and shed at ratios closer to the project's
-    # damage metric (excursion is 5000x shed in damage). Also add a small
-    # constant penalty for non-empty plans so the Critic doesn't pick
-    # tiny-benefit shed over no-op.
-    action_count_penalty = 0.5 * len(sequence)   # 06-28 do-nothing bias
+    # Score: penalise excursion and shed; small action-count penalty so we
+    # don't prefer marginal action over no-op.
+    action_count_penalty = 0.3 * (len(trigger_actions) + len(dr_actions))
+    # DR has a small per-MW cost — operator pain — but much less than shed
+    dr_cost = 0.3 * sum(a.get("mw", 0) for a in dr_actions)
     score = (- (500.0 * peak_excursion)
              - (1.0 * total_shed)
+             - dr_cost
              + (0.3 * min_headroom)
-             - (0.1 * move_size)
+             - (0.05 * move_size)
              - action_count_penalty)
     return PlanScore(plan=plan, score=round(score, 3), components=components, safety=sc)
 
 
 def llm_tiebreaker(top_plans: List[PlanScore],
                    retrieved_summary: str = "") -> int:
-    """Ask the LLM to pick among close-scoring plans. Returns the winner index in top_plans."""
     if len(top_plans) <= 1:
         return 0
     payload = {
@@ -127,5 +128,4 @@ def llm_tiebreaker(top_plans: List[PlanScore],
                     return idx
         except Exception:
             pass
-    # Fall back to "more conservative plan" — smallest total move
     return min(range(len(top_plans)), key=lambda i: top_plans[i].components.get("move_size", 1e9))

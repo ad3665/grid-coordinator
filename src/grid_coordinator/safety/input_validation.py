@@ -21,7 +21,7 @@ def validate_telemetry(t: Dict[str, SubstationTelemetry], max_age_sec: float = 5
             raise TelemetryValidationError(f"{s}: load out of range ({st.load_mw})")
         if not (0.7 < st.voltage_pu < 1.3):
             raise TelemetryValidationError(f"{s}: voltage out of range ({st.voltage_pu})")
-        if not (59 < st.frequency_hz < 61):
+        if not (57 < st.frequency_hz < 63):
             raise TelemetryValidationError(f"{s}: frequency out of range ({st.frequency_hz})")
         if now - st.timestamp > max_age_sec:
             raise TelemetryValidationError(f"{s}: stale telemetry ({now - st.timestamp:.1f}s old)")

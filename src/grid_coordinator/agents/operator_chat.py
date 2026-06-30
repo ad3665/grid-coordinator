@@ -14,6 +14,7 @@ base64.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List
 
@@ -25,25 +26,47 @@ from ..tools import TOOL_DESCRIPTIONS, run_tool, ToolResult
 SYSTEM_PROMPT = (
     "You are the Operator Chatbot for a multi-agent grid coordinator over 20 "
     "substations (S01..S20). Your ONLY source of truth is the tool results "
-    "provided to you. You MUST follow these rules without exception:\n"
+    "provided to you. Follow these rules:\n"
     "\n"
-    "1. NEVER invent numbers, substation names, or facts. If a number does not "
-    "   appear in a tool result, do not state it. If the user asks about state "
-    "   you have not queried, call the appropriate tool first.\n"
-    "2. If a tool result says 'total_at_risk: 0' or returns an empty list, then "
-    "   NO substations are at risk. Do NOT claim any substation is at risk in that "
-    "   case. Reply with 'No substations are currently flagged at risk.'\n"
-    "3. If a tool result includes a 'limitation' or 'note' field (e.g., the user "
-    "   asked for 10000 ticks but only 553 exist), you MUST surface that limitation "
-    "   to the operator. Do NOT claim you returned more than the tool actually did.\n"
-    "4. Quote numbers from tool results verbatim. Do not round or paraphrase them.\n"
-    "5. Be concise (1-4 sentences). When a plot is attached, briefly describe what "
-    "   it shows based on what the tool result claims, without inventing trends.\n"
-    "6. If you are uncertain or the tool returned no useful data, say so explicitly. "
-    "   Never bluff.\n"
+    "1. NEVER invent numbers, substation names, or facts. Quote numbers from tool "
+    "   results verbatim. If a number does not appear in a tool result, do not state it.\n"
+    "2. Your reply must summarise the SPECIFIC tool result you were given. Do NOT "
+    "   reuse a canned reply that does not match the tool that was called:\n"
+    "     - For get_telemetry: list the current load, trigger, frequency per substation.\n"
+    "     - For get_history: summarise how many ticks the agent took action, what the "
+    "       most recent decision was, and the latest score.\n"
+    "     - For forecast_now: state the at-risk count. If 'total_at_risk_count' is 0, "
+    "       say 'No substations are currently flagged at risk.' Otherwise list the "
+    "       top at-risk substations with their predicted_peak_mw and ticks_to_violation.\n"
+    "     - For run_scenario: state the scenario name, ticks executed, total shed in MW, "
+    "       peak frequency excursion in Hz, and number of actions taken.\n"
+    "     - For explain_tick: state the tick number, the chosen plan, the score, "
+    "       and which evidence chunks were retrieved.\n"
+    "     - For plot_loads: confirm the plot was generated and briefly describe what "
+    "       substations and how many ticks are shown. Do NOT write markdown or HTML "
+    "       image syntax — the UI renders the attached image automatically.\n"
+    "     - For run_scenario / compare_scenario / benchmark_scenario: report the "
+    "       numeric results that came back, not 'no substations at risk'.\n"
+    "3. If a tool result includes a 'limitation' or 'note' field, surface it.\n"
+    "4. Be concise (1-4 sentences). Never bluff. If uncertain, say so.\n"
+    "5. NEVER write markdown image syntax like ![alt](url) or HTML <img> tags. "
+    "   Tool-attached images are rendered by the UI; image links you write will appear "
+    "   broken.\n"
     "\n"
     + TOOL_DESCRIPTIONS
 )
+
+
+# Strips hallucinated image references the LLM might emit even after being
+# told not to. Matches both markdown ![alt](url) and bare <img ...> tags.
+_MD_IMG_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_HTML_IMG_RE = re.compile(r"<img[^>]*>", re.IGNORECASE)
+
+
+def _strip_hallucinated_images(text: str) -> str:
+    text = _MD_IMG_RE.sub("", text)
+    text = _HTML_IMG_RE.sub("", text)
+    return text.strip()
 
 
 MAX_ITERS = 4
@@ -57,19 +80,52 @@ class ChatResult:
 
 
 def _try_parse_tool_call(text: str) -> Dict | None:
-    """If the LLM emitted a JSON tool-call, parse it. Otherwise None."""
-    t = text.strip()
-    if t.startswith("```"):
-        lines = [l for l in t.split("\n") if not l.startswith("```")]
-        t = "\n".join(lines).strip()
-    if not t.startswith("{"):
+    """If the LLM emitted a JSON tool-call, parse it. Otherwise None.
+
+    Robust to:
+      - leading/trailing prose around the JSON
+      - markdown code fences (```json ... ```)
+      - trailing commas / minor formatting issues qwen tends to emit
+      - missing "args" key (defaults to {})
+    """
+    t = (text or "").strip()
+    if not t:
         return None
-    try:
-        obj = json.loads(t)
-        if isinstance(obj, dict) and "tool" in obj and "args" in obj:
+
+    # Strip code fences if present
+    if "```" in t:
+        # Take the content between the first pair of fences
+        fence_match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", t, re.DOTALL)
+        if fence_match:
+            t = fence_match.group(1).strip()
+        else:
+            t = re.sub(r"```(?:json)?", "", t).replace("```", "").strip()
+
+    # Find the first balanced { ... } block that mentions "tool"
+    candidates = []
+    if t.startswith("{"):
+        candidates.append(t)
+    # Also try locating JSON anywhere in the text
+    for m in re.finditer(r"\{[^{}]*?\"tool\"[^{}]*?\}", t, re.DOTALL):
+        candidates.append(m.group(0))
+    # And a more permissive nested-brace finder
+    brace_match = re.search(r"\{.*\}", t, re.DOTALL)
+    if brace_match:
+        candidates.append(brace_match.group(0))
+
+    for c in candidates:
+        try:
+            obj = json.loads(c)
+        except json.JSONDecodeError:
+            # Try stripping trailing commas
+            cleaned = re.sub(r",(\s*[}\]])", r"\1", c)
+            try:
+                obj = json.loads(cleaned)
+            except json.JSONDecodeError:
+                continue
+        if isinstance(obj, dict) and "tool" in obj:
+            obj.setdefault("args", {})
             return obj
-    except json.JSONDecodeError:
-        pass
     return None
 
 
@@ -91,11 +147,13 @@ def operator_message(user_text: str, ctx: Dict) -> ChatResult:
         raw = chat(messages)
         call = _try_parse_tool_call(raw)
         if not call:
-            # Plain-text final answer
+            # Plain-text final answer. Strip any hallucinated image links the
+            # LLM might have invented — only real tool artifacts should render.
+            cleaned = _strip_hallucinated_images(raw)
             log_event("operator_message", {
-                "text": user_text, "reply": raw,
+                "text": user_text, "reply": cleaned,
                 "tool_calls": tool_log})
-            return ChatResult(reply=raw, artifacts=artifacts, tool_calls=tool_log)
+            return ChatResult(reply=cleaned, artifacts=artifacts, tool_calls=tool_log)
 
         # Execute the tool
         result: ToolResult = run_tool(call["tool"], call.get("args", {}), ctx)
